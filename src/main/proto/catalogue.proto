@@ -1,0 +1,69 @@
+syntax = "proto3";
+
+package catalogue;
+
+option java_package = "ma.uca.mlia.grpc.proto";
+option java_multiple_files = true;
+option java_outer_classname = "CatalogueProto";
+
+// Service de gestion d'un catalogue de livres, illustrant les QUATRE modes
+// d'appel gRPC :
+//   1. unary              : GetLivre, CreerLivre
+//   2. server streaming   : ListerParAuteur
+//   3. client streaming   : ImporterLot
+//   4. bi-directional     : Discuter
+service CatalogueService {
+
+  rpc GetLivre (LivreRequest) returns (LivreMessage);
+
+  rpc CreerLivre (CreerLivreRequest) returns (LivreMessage);
+
+  // Le serveur pousse plusieurs reponses pour une seule demande.
+  rpc ListerParAuteur (AuteurRequest) returns (stream LivreMessage);
+
+  // Le client pousse plusieurs requetes, le serveur repond une fois.
+  rpc ImporterLot (stream LivreMessage) returns (ImportResult);
+
+  // Les deux cotes dialoguent en continu.
+  rpc Discuter (stream Question) returns (stream Reponse);
+}
+
+message LivreMessage {
+  int64 id = 1;
+  string titre = 2;
+  string auteur = 3;
+  string isbn = 4;
+  double prix = 5;
+  int32 annee = 6;
+}
+
+message LivreRequest {
+  int64 id = 1;
+}
+
+message CreerLivreRequest {
+  string titre = 1;
+  string auteur = 2;
+  string isbn = 3;
+  double prix = 4;
+  int32 annee = 5;
+}
+
+message AuteurRequest {
+  string auteur = 1;
+}
+
+message ImportResult {
+  int32 importes = 1;
+  int32 rejetes = 2;
+  double montantTotal = 3;
+}
+
+message Question {
+  string texte = 1;
+}
+
+message Reponse {
+  string texte = 1;
+  int64 nbLivres = 2;
+}

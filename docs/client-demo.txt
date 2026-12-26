@@ -1,0 +1,8 @@
+﻿[unary] livre 1 : Les Miserables
+[unary] creation : 
+   -> id=6 titre=Dernier livre
+[server-stream] livres de Hugo :
+   -> Les Miserables (1862)
+   -> Notre-Dame de Paris (1831)
+[unary] livre inconnu :
+   -> NOT_FOUND: Livre 404 introuvable
